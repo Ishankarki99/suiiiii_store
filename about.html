@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | SiuuuStore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+  <div class="bg-gradient"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Go to home page">
+      <span class="brand-mark">
+        <img
+          class="brand-mark-img"
+          src="https://cdn.vectorstock.com/i/preview-1x/74/94/cristiano-ronaldo-silhouette-the-can-be-used-vector-39177494.jpg"
+          alt="Cristiano Ronaldo Siuuu"
+          onerror="this.style.display='none'; this.parentElement.textContent='S';"
+        >
+      </span>
+      <div>
+        <h1>SuiiiiStore</h1>
+        <p>Elite performance accessories</p>
+      </div>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link nav-active">About</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark mode">Toggle Theme</button>
+    </div>
+  </header>
+
+  <main class="static-page">
+    <section class="static-card glass-panel">
+      <h2>About SiuuuStore</h2>
+      <p>SiuuuStore is built for people who treat their setup like a performance machine — from creators and coders to pro gamers.</p>
+      <p>Every product in our collection is selected for latency, build quality, and reliability under pressure. No fluff, just gear that performs.</p>
+      <p>We combine a minimalist interface with live cart feedback so you always feel in control, whether you are browsing on mobile or a 4K rig.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const THEME_KEY = "siuuu_theme";
+      const saved = localStorage.getItem(THEME_KEY) || "dark";
+      document.body.setAttribute("data-theme", saved);
+      const toggle = document.getElementById("themeToggle");
+      toggle.addEventListener("click", function () {
+        const current = document.body.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        document.body.setAttribute("data-theme", next);
+        localStorage.setItem(THEME_KEY, next);
+      });
+    })();
+  </script>
+</body>
+</html>
+
